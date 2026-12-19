@@ -1,0 +1,139 @@
+/* ============================================================
+   SUPPORT UMUM - MAIN STYLES
+   ============================================================ */
+body {
+  font-family: 'Inter', sans-serif;
+  text-transform: uppercase;
+  background-color: #eef4f2;
+  background-image:
+    radial-gradient(ellipse 70% 55% at 8% 4%, rgba(16, 185, 129, .13), transparent 62%),
+    radial-gradient(ellipse 60% 50% at 96% 10%, rgba(56, 189, 248, .12), transparent 60%),
+    radial-gradient(ellipse 75% 60% at 50% 104%, rgba(13, 148, 136, .12), transparent 64%),
+    linear-gradient(168deg, #f2f8f6 0%, #e9f3f1 46%, #e4f0ee 100%);
+  background-attachment: fixed;
+}
+
+#expoBg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+#expoBg svg { position: absolute; }
+
+@keyframes expoDrift {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(14px, -10px, 0); }
+}
+@keyframes expoFloat {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(-12px, 9px, 0); }
+}
+@keyframes expoDash { to { stroke-dashoffset: -400; } }
+
+.expo-drift { animation: expoDrift 17s ease-in-out infinite; }
+.expo-float { animation: expoFloat 21s ease-in-out infinite; }
+.expo-route { stroke-dasharray: 7 11; animation: expoDash 26s linear infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .expo-drift, .expo-float, .expo-route { animation: none; }
+}
+
+input, select, textarea { text-transform: uppercase; }
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #d4d4d8; border-radius: 9999px; }
+
+@media print {
+  .no-export, aside, header, .flex.space-x-2 { display: none !important; }
+  body { background: white !important; color: black !important; }
+}
+
+/* ================= TEMA HIJAU MUDA SIDEBAR ================= */
+#sideNav, #mobileNav {
+  background:
+    radial-gradient(circle at 0% 0%, rgba(16, 185, 129, .11), transparent 46%),
+    radial-gradient(circle at 100% 100%, rgba(45, 212, 191, .09), transparent 48%),
+    linear-gradient(172deg, rgba(221, 252, 233, .90) 0%, rgba(199, 244, 216, .78) 55%, rgba(184, 240, 205, .72) 100%);
+  border-right: 1px solid rgba(16, 185, 129, .28);
+  color: #064e3b;
+}
+
+#sideNav > div:first-child, #mobileNav > div:first-child {
+  border-bottom: 1px solid rgba(16, 185, 129, .18) !important;
+}
+#sideNav span.text-zinc-900, #mobileNav span.text-zinc-900 { color: #064e3b !important; }
+
+#sideNav div.bg-zinc-100, #mobileNav div.bg-zinc-100 {
+  background: rgba(255, 255, 255, .80) !important;
+  border: 1px solid rgba(16, 185, 129, .24);
+}
+
+#sideNav button, #mobileNav button {
+  color: rgba(6, 78, 59, .55) !important;
+  transition: background-color .2s ease, color .2s ease;
+}
+#sideNav button:hover, #mobileNav button:hover {
+  color: #065f46 !important;
+  background: rgba(255, 255, 255, .75) !important;
+}
+
+#sideNav p, #mobileNav p {
+  color: rgba(5, 120, 87, .62) !important;
+  letter-spacing: .12em;
+}
+
+#sideNav :is(a, div.cursor-pointer),
+#mobileNav :is(a, div.cursor-pointer) {
+  position: relative;
+  color: rgba(6, 78, 59, .78) !important;
+  transition: background-color .2s ease, color .2s ease;
+}
+
+#sideNav :is(a, div.cursor-pointer):hover,
+#mobileNav :is(a, div.cursor-pointer):hover {
+  color: #065f46 !important;
+  background: rgba(255, 255, 255, .72) !important;
+}
+
+#sideNav :is(a, div.cursor-pointer).bg-zinc-100,
+#mobileNav :is(a, div.cursor-pointer).bg-zinc-100,
+#sideNav :is(a, div.cursor-pointer).bg-zinc-50,
+#mobileNav :is(a, div.cursor-pointer).bg-zinc-50 {
+  background: rgba(16, 185, 129, .17) !important;
+  color: #065f46 !important;
+}
+#sideNav :is(a, div.cursor-pointer).bg-zinc-100::before,
+#mobileNav :is(a, div.cursor-pointer).bg-zinc-100::before,
+#sideNav :is(a, div.cursor-pointer).bg-zinc-50::before,
+#mobileNav :is(a, div.cursor-pointer).bg-zinc-50::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 24%; bottom: 24%;
+  width: 3px;
+  border-radius: 0 3px 3px 0;
+  background: #10b981;
+}
+
+#sideNav :is(a, div.cursor-pointer).bg-zinc-100 svg,
+#mobileNav :is(a, div.cursor-pointer).bg-zinc-100 svg,
+#sideNav :is(a, div.cursor-pointer).bg-zinc-50 svg,
+#mobileNav :is(a, div.cursor-pointer).bg-zinc-50 svg { color: #059669 !important; }
+
+#sideNav :is(a, div.cursor-pointer) span.w-1\.5,
+#mobileNav :is(a, div.cursor-pointer) span.w-1\.5 {
+  background: rgba(16, 185, 129, .40) !important;
+}
+#sideNav :is(a, div.cursor-pointer):hover span.w-1\.5,
+#mobileNav :is(a, div.cursor-pointer):hover span.w-1\.5 { background: #059669 !important; }
+#sideNav :is(a, div.cursor-pointer).bg-zinc-50 span.w-1\.5,
+#mobileNav :is(a, div.cursor-pointer).bg-zinc-50 span.w-1\.5 { background: #059669 !important; }
+
+#sideNav ::-webkit-scrollbar, #mobileNav ::-webkit-scrollbar { width: 4px; }
+#sideNav ::-webkit-scrollbar-track, #mobileNav ::-webkit-scrollbar-track { background: transparent; }
+#sideNav ::-webkit-scrollbar-thumb, #mobileNav ::-webkit-scrollbar-thumb {
+  background: rgba(16, 185, 129, .28);
+  border-radius: 9999px;
+}
+#sideNav ::-webkit-scrollbar-thumb:hover, #mobileNav ::-webkit-scrollbar-thumb:hover { background: rgba(16, 185, 129, .48); }
