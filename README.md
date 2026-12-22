@@ -1,20 +1,23 @@
-# Support Div Umum — React (Vite + Firebase + Tailwind CSS v4)
+# SUPPORT UMUM — Login & Dashboard (Next.js + Firebase Firestore)
 
-Aplikasi manajemen sistem umum (Data User, Inventaris, Armada, APAR, Laporan Penanganan, Pembelian, Backup Data, Maintance, Air, GPS, Kuota Modem, UPS, Sparepart, HRD, ATK, dan Database Manager) yang dikonversi dari versi HTML/Alpine.js ke React.
+Migrasi dari single-file `index.html` (Alpine.js + Firebase) ke **Next.js (App Router)** dengan
+database **Firebase Firestore** yang sama (project `laporan-div-umum`).
 
-## Cara Menjalankan
+## Struktur
+- `src/app/layout.tsx`, `src/app/page.tsx` — halaman utama (server component).
+- `src/components/dashboard/template.html` — template UI asli (login, sidebar, semua tab & modal).
+- `src/components/dashboard/DashboardShell.tsx` — merender template di server; `DashboardRuntime.tsx` menyalakan Alpine di client.
+- `src/lib/firebase/` — konfigurasi Firebase, init, dan shim `firebase.database()` di atas Firestore.
+- `src/lib/dashboard/app.ts` — logika aplikasi (komponen Alpine `dashApp`).
+- `src/lib/dashboard/modules.ts` — modul HRD/Inventaris/ATK/Armada, hak akses, penguat login.
+- `src/app/globals.css` — Tailwind + CSS asli.
 
-1. Pastikan **Node.js** (v18+) sudah terpasang di komputer Anda.
-2. Buka terminal di folder proyek ini, lalu jalankan:
-   ```bash
-   npm install
-   npm run dev
-   ```
-3. Buka URL lokal yang tampil di terminal (biasanya `http://localhost:5173`).
+Dependensi yang sebelumnya dari CDN (Alpine, Tailwind, Chart.js, PapaParse, Lucide, Firebase) kini dari npm.
 
-## Build Produksi
+## Menjalankan
+    npm install
+    npm run dev
+    npm run build && npm start
 
-```bash
-npm run build
-```
-Hasil build berada di folder `dist/`.
+Login bawaan: `ADMIN` / `ADMIN123` (atau akun pada koleksi `systemUsers`).
+Konfigurasi Firebase dapat diganti lewat `NEXT_PUBLIC_FIREBASE_*` (lihat `.env.example`).
