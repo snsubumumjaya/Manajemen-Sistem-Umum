@@ -1,6 +1,0 @@
-/* ============================================================
-   ENTRY CSS (Vite)
-   Seluruh style asli aplikasi ada di src/app/globals.css
-   (disalin verbatim dari repo GitHub, diawali @import "tailwindcss").
-   ============================================================ */
-@import "./app/globals.css";
