@@ -1,0 +1,315 @@
+@import "tailwindcss";
+
+/* ============================================================
+   STYLE ASLI APLIKASI (dipindahkan apa adanya dari index.html)
+   ============================================================ */
+/* ============================================================
+   SUPPORT UMUM - MAIN STYLES
+   Dipisah dari index.html (sebelumnya inline <style>)
+   ============================================================ */
+body {
+font-family: 'Inter', sans-serif;
+text-transform: uppercase;
+background-color: #eef4f2;
+background-image:
+radial-gradient(ellipse 70% 55% at 8% 4%, rgba(16, 185, 129, .13), transparent 62%),
+radial-gradient(ellipse 60% 50% at 96% 10%, rgba(56, 189, 248, .12), transparent 60%),
+radial-gradient(ellipse 75% 60% at 50% 104%, rgba(13, 148, 136, .12), transparent 64%),
+linear-gradient(168deg, #f2f8f6 0%, #e9f3f1 46%, #e4f0ee 100%);
+background-attachment: fixed;
+}
+
+/* ===== LATAR TEMA EKSPEDISI (DARAT • LAUT • UDARA) ===== */
+#expoBg {
+position: fixed;
+inset: 0;
+z-index: 0;
+pointer-events: none;
+overflow: hidden;
+}
+#expoBg svg { position: absolute; }
+
+/* Animasi halus supaya terasa hidup namun tetap tenang */
+@keyframes expoDrift {
+0%, 100% { transform: translate3d(0, 0, 0); }
+50% { transform: translate3d(14px, -10px, 0); }
+}
+@keyframes expoFloat {
+0%, 100% { transform: translate3d(0, 0, 0); }
+50% { transform: translate3d(-12px, 9px, 0); }
+}
+@keyframes expoDash { to { stroke-dashoffset: -400; } }
+
+.expo-drift { animation: expoDrift 17s ease-in-out infinite; }
+.expo-float { animation: expoFloat 21s ease-in-out infinite; }
+.expo-route { stroke-dasharray: 7 11; animation: expoDash 26s linear infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+.expo-drift, .expo-float, .expo-route { animation: none; }
+}
+input, select, textarea { text-transform: uppercase; }
+[x-cloak] { display: none !important; }
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #d4d4d8; border-radius: 9999px; }
+@media print {
+.no-export, aside, header, .flex.space-x-2 { display: none !important; }
+body { background: white !important; color: black !important; }
+}
+
+/* ================= TEMA HIJAU MUDA SIDEBAR ================= */
+#sideNav, #mobileNav {
+background:
+radial-gradient(circle at 0% 0%, rgba(16, 185, 129, .11), transparent 46%),
+radial-gradient(circle at 100% 100%, rgba(45, 212, 191, .09), transparent 48%),
+linear-gradient(172deg, rgba(221, 252, 233, .90) 0%, rgba(199, 244, 216, .78) 55%, rgba(184, 240, 205, .72) 100%);
+border-right: 1px solid rgba(16, 185, 129, .28);
+color: #064e3b;
+}
+
+/* Header sidebar */
+#sideNav > div:first-child, #mobileNav > div:first-child {
+border-bottom: 1px solid rgba(16, 185, 129, .18) !important;
+}
+#sideNav span.text-zinc-900, #mobileNav span.text-zinc-900 { color: #064e3b !important; }
+
+/* Kontainer logo */
+#sideNav div.bg-zinc-100, #mobileNav div.bg-zinc-100 {
+background: rgba(255, 255, 255, .80) !important;
+border: 1px solid rgba(16, 185, 129, .24);
+}
+
+/* Tombol toggle & tutup */
+#sideNav button, #mobileNav button {
+color: rgba(6, 78, 59, .55) !important;
+transition: background-color .2s ease, color .2s ease;
+}
+#sideNav button:hover, #mobileNav button:hover {
+color: #065f46 !important;
+background: rgba(255, 255, 255, .75) !important;
+}
+
+/* Label seksi */
+#sideNav p, #mobileNav p {
+color: rgba(5, 120, 87, .62) !important;
+letter-spacing: .12em;
+}
+
+/* ---------- ITEM MENU (link & baris induk DATA/LAPORAN) ---------- */
+#sideNav :is(a, div.cursor-pointer),
+#mobileNav :is(a, div.cursor-pointer) {
+position: relative;
+color: rgba(6, 78, 59, .78) !important;
+transition: background-color .2s ease, color .2s ease;
+}
+
+/* Hover — tenang dan elegan */
+#sideNav :is(a, div.cursor-pointer):hover,
+#mobileNav :is(a, div.cursor-pointer):hover {
+color: #065f46 !important;
+background: rgba(255, 255, 255, .72) !important;
+}
+
+/* Status AKTIF (parent & sub-menu) */
+#sideNav :is(a, div.cursor-pointer).bg-zinc-100,
+#mobileNav :is(a, div.cursor-pointer).bg-zinc-100,
+#sideNav :is(a, div.cursor-pointer).bg-zinc-50,
+#mobileNav :is(a, div.cursor-pointer).bg-zinc-50 {
+background: rgba(16, 185, 129, .17) !important;
+color: #065f46 !important;
+}
+#sideNav :is(a, div.cursor-pointer).bg-zinc-100::before,
+#mobileNav :is(a, div.cursor-pointer).bg-zinc-100::before,
+#sideNav :is(a, div.cursor-pointer).bg-zinc-50::before,
+#mobileNav :is(a, div.cursor-pointer).bg-zinc-50::before {
+content: '';
+position: absolute;
+left: 0; top: 24%; bottom: 24%;
+width: 3px;
+border-radius: 0 3px 3px 0;
+background: #10b981;
+}
+
+/* Ikon menu aktif */
+#sideNav :is(a, div.cursor-pointer).bg-zinc-100 svg,
+#mobileNav :is(a, div.cursor-pointer).bg-zinc-100 svg,
+#sideNav :is(a, div.cursor-pointer).bg-zinc-50 svg,
+#mobileNav :is(a, div.cursor-pointer).bg-zinc-50 svg { color: #059669 !important; }
+
+/* Titik bullet sub-menu */
+#sideNav :is(a, div.cursor-pointer) span.w-1\.5,
+#mobileNav :is(a, div.cursor-pointer) span.w-1\.5 {
+background: rgba(16, 185, 129, .40) !important;
+}
+#sideNav :is(a, div.cursor-pointer):hover span.w-1\.5,
+#mobileNav :is(a, div.cursor-pointer):hover span.w-1\.5 { background: #059669 !important; }
+#sideNav :is(a, div.cursor-pointer).bg-zinc-50 span.w-1\.5,
+#mobileNav :is(a, div.cursor-pointer).bg-zinc-50 span.w-1\.5 { background: #059669 !important; }
+
+/* Scrollbar sidebar */
+#sideNav ::-webkit-scrollbar, #mobileNav ::-webkit-scrollbar { width: 4px; }
+#sideNav ::-webkit-scrollbar-track, #mobileNav ::-webkit-scrollbar-track { background: transparent; }
+#sideNav ::-webkit-scrollbar-thumb, #mobileNav ::-webkit-scrollbar-thumb {
+background: rgba(16, 185, 129, .28);
+border-radius: 9999px;
+}
+#sideNav ::-webkit-scrollbar-thumb:hover, #mobileNav ::-webkit-scrollbar-thumb:hover { background: rgba(16, 185, 129, .48); }
+
+/* ============================================================
+   DROPDOWN "MAINTANCE" — SUB MENU DATA & LAPORAN (ELEGAN)
+   Panel kaca lembut, baris induk berbentuk pill, garis penghubung
+   putus-putus untuk anak menu, dan penanda aktif gradasi emerald.
+   ============================================================ */
+
+/* Panel pembungkus isi MAINTANCE */
+#sideNav .maint-panel,
+#mobileNav .maint-panel {
+  background: linear-gradient(180deg, rgba(255, 255, 255, .66) 0%, rgba(255, 255, 255, .34) 100%);
+  border: 1px solid rgba(16, 185, 129, .16);
+  border-radius: 16px;
+  padding: 6px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .75), 0 12px 26px -20px rgba(6, 78, 59, .55);
+}
+
+/* Baris induk: DATA / LAPORAN */
+#sideNav div.maint-parent,
+#mobileNav div.maint-parent {
+  position: relative;
+  padding: 8px 10px !important;
+  border-radius: 11px !important;
+  color: rgba(6, 78, 59, .80) !important;
+  background: transparent !important;
+  letter-spacing: .02em;
+  transition: background-color .2s ease, color .2s ease, box-shadow .2s ease;
+}
+#sideNav div.maint-parent:hover,
+#mobileNav div.maint-parent:hover {
+  background: rgba(255, 255, 255, .88) !important;
+  color: #065f46 !important;
+}
+#sideNav div.maint-parent.maint-open,
+#mobileNav div.maint-parent.maint-open {
+  background: linear-gradient(180deg, rgba(255, 255, 255, .95), rgba(236, 253, 245, .92)) !important;
+  color: #065f46 !important;
+  box-shadow: inset 0 0 0 1px rgba(16, 185, 129, .16), 0 1px 2px rgba(6, 78, 59, .06);
+}
+#sideNav div.maint-parent.maint-open::before,
+#mobileNav div.maint-parent.maint-open::before { display: none !important; }
+#sideNav div.maint-parent.maint-open > div:first-child > i,
+#mobileNav div.maint-parent.maint-open > div:first-child > i { color: #059669; }
+
+/* Kontainer anak + garis penghubung vertikal */
+#sideNav .maint-children,
+#mobileNav .maint-children {
+  margin: 4px 0 6px 12px;
+  padding: 2px 0 2px 12px;
+  border-left: 1px dashed rgba(6, 95, 70, .22);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+/* Item di dalam DATA / LAPORAN */
+#sideNav .maint-children > a,
+#mobileNav .maint-children > a {
+  display: flex !important;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 10px !important;
+  border-radius: 10px !important;
+  font-size: 11.5px !important;
+  line-height: 1.35;
+  letter-spacing: .035em;
+  font-weight: 600 !important;
+  color: rgba(6, 78, 59, .66) !important;
+  background: transparent !important;
+  transform: none;
+  transition: background-color .18s ease, color .18s ease, transform .18s ease, box-shadow .18s ease;
+}
+#sideNav .maint-children > a:hover,
+#mobileNav .maint-children > a:hover {
+  background: rgba(255, 255, 255, .9) !important;
+  color: #065f46 !important;
+  transform: translateX(2px);
+}
+
+/* Item aktif (halaman yang sedang dibuka) */
+#sideNav .maint-children > a.bg-zinc-50,
+#mobileNav .maint-children > a.bg-zinc-50 {
+  background: linear-gradient(90deg, rgba(16, 185, 129, .20) 0%, rgba(16, 185, 129, .05) 100%) !important;
+  color: #064e3b !important;
+  font-weight: 800 !important;
+  box-shadow: inset 2px 0 0 #10b981;
+  transform: none;
+}
+#sideNav .maint-children > a.bg-zinc-50::before,
+#mobileNav .maint-children > a.bg-zinc-50::before { display: none !important; }
+
+/* Bullet kecil di depan item */
+#sideNav .maint-children > a > span:first-child,
+#mobileNav .maint-children > a > span:first-child {
+  flex: none;
+  transition: box-shadow .2s ease, background-color .2s ease;
+}
+#sideNav .maint-children > a.bg-zinc-50 > span:first-child,
+#mobileNav .maint-children > a.bg-zinc-50 > span:first-child {
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, .16);
+}
+
+/* ============================================================
+   ANIMASI KARTU NAMA PROFIL (halaman detail karyawan)
+   Halus & ringan: hanya transform / opacity / box-shadow.
+   ============================================================ */
+@keyframes bioCardIn {
+  from { opacity: 0; transform: translateY(14px) scale(.985); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes bioPop {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes bioBannerFlow {
+  0%, 100% { background-position: 0% 50%; }
+  50%      { background-position: 100% 50%; }
+}
+@keyframes bioSheen {
+  0%, 55%  { transform: translateX(-120%); }
+  100%     { transform: translateX(120%); }
+}
+@keyframes bioFloat {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-4px); }
+}
+@keyframes bioPulse {
+  0%   { box-shadow: 0 0 0 0 rgba(16, 185, 129, .42); }
+  70%  { box-shadow: 0 0 0 18px rgba(16, 185, 129, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+}
+@keyframes bioDot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%      { opacity: .4; transform: scale(.7); }
+}
+
+.bio-card { animation: bioCardIn .6s cubic-bezier(.2, .8, .2, 1) both; transition: box-shadow .35s ease; }
+.bio-card:hover { box-shadow: 0 16px 36px -16px rgba(16, 185, 129, .38); }
+.bio-pop { animation: bioPop .55s cubic-bezier(.2, .8, .2, 1) both; }
+
+.bio-banner { position: relative; overflow: hidden; background-size: 200% 100%; animation: bioBannerFlow 9s ease-in-out infinite; }
+/* Pola titik halus di atas banner profil */
+.bio-dots {
+  background-image: radial-gradient(rgba(255, 255, 255, .22) 1.2px, transparent 1.2px);
+  background-size: 16px 16px;
+}
+.bio-banner::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, .30) 50%, transparent 70%);
+  animation: bioSheen 6.5s ease-in-out infinite;
+}
+
+.bio-avatar-wrap { animation: bioFloat 5s ease-in-out infinite; }
+.bio-pulse { animation: bioPulse 2.8s ease-out infinite; }
+.bio-dot { animation: bioDot 1.8s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .bio-card, .bio-pop, .bio-banner, .bio-banner::after, .bio-avatar-wrap, .bio-pulse, .bio-dot { animation: none !important; }
+}
